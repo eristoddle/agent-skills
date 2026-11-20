@@ -1,9 +1,11 @@
 ---
 name: skill-hardener
-description: Mine recent Claude Code session transcripts for recurring failure patterns, then harden the responsible skills or CLAUDE.md with targeted guardrails plus a regression test for each. Use when the user wants to learn from past sessions, fix recurring mistakes, "harden a skill", reduce repeat friction, analyze transcripts for failure patterns, or turn frustrating sessions into permanent fixes. Companion to skill-creator (which authors/evals skills); this one diagnoses what to fix from real history.
+description: DEPRECATED, replaced by artifact-tuneup (its `harden` module is this skill, plus inventory, lint, retire, and more). Still works as-is. Mine recent Claude Code session transcripts for recurring failure patterns, then harden the responsible skills or CLAUDE.md with targeted guardrails plus a regression test for each. Use when the user wants to learn from past sessions, fix recurring mistakes, "harden a skill", reduce repeat friction, analyze transcripts for failure patterns, or turn frustrating sessions into permanent fixes. Companion to skill-creator (which authors/evals skills); this one diagnoses what to fix from real history.
 ---
 
 # Skill Hardener
+
+> **Deprecated.** This skill now lives on as the `harden` module of [artifact-tuneup](../artifact-tuneup), which also inventories, lints, and retires your agent artifacts. This folder is kept so existing links and installs keep working, but it won't get updates. Install `artifact-tuneup` instead; its harden module reads the same transcripts and uses the same ledger format, so you can copy an existing `hardening-log.jsonl` across.
 
 Turn frustrating sessions into permanent fixes. This skill reads your own Claude Code
 transcripts, finds the patterns that keep biting you, and proposes concrete guardrails

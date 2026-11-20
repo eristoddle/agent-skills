@@ -63,11 +63,13 @@ Owns the whole lifecycle of a project's planning docs: a hot, lean `PLAN.md` tha
 
 **Reach for it when:** `PLAN.md` has gotten heavy to read every session, `TASKS.md` is 90% checked boxes, you're starting something and don't know its shape yet, or you want someone to poke holes in a design before you build it.
 
-### [skill-hardener](./skills/skill-hardener)
+### [artifact-tuneup](./skills/artifact-tuneup)
 
-Mines your recent Claude Code transcripts for the mistakes your agent keeps making, traces each pattern back to the skill (or `CLAUDE.md` rule) responsible, and writes a targeted guardrail plus a regression test that proves the fix and catches the backslide. It's the diagnostic complement to a skill *creator*: it decides what to harden and why, using evidence from sessions you actually ran instead of your guess about what went wrong.
+A tune-up utility for the pile of agent artifacts that builds up over time (`CLAUDE.md` files, skills, agents, slash commands, hooks), in the spirit of an old PC optimizer: pick the modules you want or run them all. **inventory** lists everything and when it last did anything, using your Claude Code transcripts as the usage record. **logs** reads what your hooks and scheduled jobs wrote and finds the misfires. **retire** makes one fire/keep/rebuild call and archives instead of deleting. **tighten-rule** fixes the condition on one rule that fired wrong. **claude-md-prune** finds stale references and contradictions in your standing instructions. **skill-drift** checks one skill's rules against what it actually produced lately. **lint** runs mechanical best-practice checks on your skills. **harden** mines transcripts for recurring failures and writes a guardrail plus a regression test for each. **checklist** writes the to-do list the next run starts from. Every module reports and nothing changes without your approval, one decision per module per run. Its four scripts are stdlib-only Python and print bounded summaries, so a big `.claude` folder can't flood your context.
 
-**Reach for it when:** the same friction keeps coming back, or your skills are quietly degrading and you want the fix driven by real history.
+**Reach for it when:** your skills folder has grown past what you can keep in your head, you suspect half of it never runs, the same friction keeps coming back, or you want a short weekly maintenance routine instead of a big cleanup that never happens.
+
+> **Looking for skill-hardener?** It's now the `harden` module of artifact-tuneup, and asking for "skill-hardener" or "harden a skill" routes there. The old [skill-hardener](./skills/skill-hardener) folder is still here, deprecated, so existing links and installs keep working, but new fixes only go into artifact-tuneup.
 
 ### [modular-skill-creator](./skills/modular-skill-creator)
 
@@ -87,7 +89,7 @@ Four of these are pure-prompt skills with no external dependencies: drop the fol
 
 **ebook-research** needs [Recoll](https://www.recoll.org) installed and an index built over your ebook folder (macOS DMG or `apt install recoll` on Linux; indexing a big library is slow, so run `recollindex` yourself). Its script is stdlib-only Python.
 
-**skill-hardener** ships two Python scripts (standard library only, so `python3` is all you need) that read Claude Code session transcripts from `~/.claude/projects`.
+**artifact-tuneup** ships four Python scripts (standard library only, Python 3.9+, so `python3` is all you need) that read Claude Code session transcripts from `~/.claude/projects`. If you keep your skills in a source directory that gets synced or symlinked into `~/.claude/skills`, set `TUNEUP_SKILLS_SOURCE` to it so inventory and lint see the originals. The deprecated **skill-hardener** has the same requirements, minus that setting.
 
 The last exception is **fetch-anything**, which drives real tools. It degrades gracefully — it checks each one and skips any that's missing — so it does something useful with nothing installed, but the ladder is only as good as the rungs you give it. For the full thing:
 
@@ -108,7 +110,7 @@ Two more tools sit *below* the ladder, in the debug step that only runs after al
 
 ## Compatibility
 
-Everything here follows the open `SKILL.md` standard, so the same folder loads unmodified across the tools above. Two things lean toward Claude Code: **skill-hardener** mines Claude Code's transcript format, so it only has material to work with there, and two skills mention Claude Code conventions: **modular-skill-creator** uses `AskUserQuestion` and **living-plan** looks in `.claude/agents/` (it also checks for the tool's own agent directory), which other tools will treat as plain instructions or substitute with their own equivalent.
+Everything here follows the open `SKILL.md` standard, so the same folder loads unmodified across the tools above. Two things lean toward Claude Code: **artifact-tuneup** (and the deprecated **skill-hardener**) mine Claude Code's transcript format, so their usage and friction modules only have material to work with there, and two skills mention Claude Code conventions: **modular-skill-creator** uses `AskUserQuestion` and **living-plan** looks in `.claude/agents/` (it also checks for the tool's own agent directory), which other tools will treat as plain instructions or substitute with their own equivalent.
 
 ## License
 

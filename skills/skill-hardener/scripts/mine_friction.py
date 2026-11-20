@@ -9,7 +9,7 @@ it just gives the skill-hardener workflow evidence to reason over.
 Usage:
   mine_friction.py                      # all projects, last 30 days
   mine_friction.py --days 14            # window
-  mine_friction.py --project skillshare # substring-match one project dir
+  mine_friction.py --project myrepo     # substring-match one project dir
   mine_friction.py --session FILE.jsonl # a single transcript
   mine_friction.py --json out.json      # write full event list to file
   mine_friction.py --min-cluster 3      # only summarize signatures seen >= N times

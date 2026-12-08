@@ -1,6 +1,6 @@
 ---
 name: living-plan
-description: Manage the lifecycle of a project's planning docs (PLAN.md + TASKS.md + an implementer agent). Detects project state and routes to one of five actions — GRILL the user round-by-round to generate the decision record itself (a design-tree interview; the only action that creates material instead of reshaping it), SCAFFOLD a fresh project with the planning/implementation workflow, ADOPT/backfill the missing pieces in a project that already uses it, REBALANCE a bloated planning doc by relocating cooled material (old session logs, settled decisions, futures, reference) into linked docs/ files and leaving one-line pointers (progressive disclosure, same pattern as a MEMORY.md index), or EVICT completed task queues out of a task doc that has become an append-only log. Formerly named **plan-rebalance** — that older name still refers to this skill and should route here. Trigger on "living plan", "living-plan", "plan-rebalance", "rebalance", "rebalance the plan", "scaffold the planning workflow", "set up the PLAN/TASK workflow", "clean up TASKS.md", "the task file is huge", "grill me", "stress-test this", "poke holes in this", "what am I missing", or when a PLAN.md or TASKS.md has grown heavy to read every session.
+description: Manage the lifecycle of a project's planning docs (PLAN.md + TASKS.md + an implementer agent, plus an optional reviewer / second-opinion agent that can run on another harness). Detects project state and routes to one of five actions — GRILL the user round-by-round to generate the decision record itself (a design-tree interview; the only action that creates material instead of reshaping it), SCAFFOLD a fresh project with the planning/implementation workflow, ADOPT/backfill the missing pieces in a project that already uses it, REBALANCE a bloated planning doc by relocating cooled material (old session logs, settled decisions, futures, reference) into linked docs/ files and leaving one-line pointers (progressive disclosure, same pattern as a MEMORY.md index), or EVICT completed task queues out of a task doc that has become an append-only log. Formerly named **plan-rebalance** — that older name still refers to this skill and should route here. Trigger on "living plan", "living-plan", "plan-rebalance", "rebalance", "rebalance the plan", "scaffold the planning workflow", "set up the PLAN/TASK workflow", "clean up TASKS.md", "the task file is huge", "grill me", "add a reviewer", "add a second opinion", "stress-test this", "poke holes in this", "what am I missing", or when a PLAN.md or TASKS.md has grown heavy to read every session.
 ---
 
 # living-plan
@@ -75,7 +75,11 @@ ls -l CLAUDE.md AGENTS.md 2>/dev/null
 # agent catalog
 ls .claude/agents/ AGENTS/ 2>/dev/null
 # already-rebalanced?
-ls docs/decisions docs/sessions docs/questions docs/parking-lot 2>/dev/null
+ls docs/decisions docs/sessions docs/questions docs/parking-lot docs/runbooks docs/debug-log.md 2>/dev/null
+# implementer engine (pi / opencode / neither = claude)
+grep -l 'pi -p\|opencode run' .claude/agents/*.md 2>/dev/null
+# optional reviewer present? (and its review folder)
+ls .claude/agents/reviewer.md */REVIEW.md 2>/dev/null
 # size proxy (NOT live context % — the agent can't read that reliably; the doc's
 # word count is the thing you can measure and control). Measure BOTH docs.
 wc -w PLAN.md TASKS.md 2>/dev/null
@@ -140,6 +144,18 @@ and follow it. The two triggers that bring you here:
   heading + link, body moved to `docs/decisions/Dxx.md`.
 - **Session-log entries** archive by **recency** (keep last N inline, older → `docs/sessions/`).
   This is usually the heaviest cold mass and the safest move.
+- **Standing reference is not cooled material.** `docs/runbooks/` (procedures, written the
+  second time something is done by hand) and `docs/debug-log.md` (fixes indexed by symptom)
+  never archive. Rebalance *extracts* them from session logs before archiving those, as
+  proposals in the manifest (`references/cooled-heuristic.md`).
+- **The implementer has an engine**: `claude` (does the work itself), `pi`, or `opencode`
+  (plans and reviews; a CLI on a cheaper or different-family model does the grind). Engine
+  sections live in `templates/agents/engines/`; scaffold Q3 picks one, adopt can switch it.
+- **An optional reviewer** re-checks finished work against a written contract
+  (`<review-dir>/REVIEW.md`: HARD vs. FLEX rules with sources, settled calls, the checks) and
+  writes a findings-only report the planning thread triages. Engine `claude` reviews in the
+  same harness; `opencode` / `pi` hand the review to another harness and model (a second
+  opinion). Opt-in at scaffold Q4 or by asking adopt; never proposed as a gap.
 - **Threads ripen along a ladder**: parking lot → open question → decision → task queue.
   Only `grill` moves an item up it, and only propose-then-confirm. Thread files
   (`templates/QUESTION.template.md`) are **append-only** — each round adds a dated section

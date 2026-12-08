@@ -20,6 +20,7 @@ eventual automation. It does triple duty:
 - conductor: AGENTS.md
 - threshold_words: 12000        # override of the 15000 default
 - recency_keep_sessions: 3
+- implementer_engine: claude     # claude | pi | opencode
 
 ## Rules (promoted from recurring manual calls — run these automatically)
 - superseded decisions → cool        (promoted 2026-07-02, seen 4 runs)

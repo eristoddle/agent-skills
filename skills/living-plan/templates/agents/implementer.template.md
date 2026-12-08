@@ -33,6 +33,13 @@ decisions; your job is to build exactly what `{{TASK_DOC}}` specifies — no mor
    make sure existing tests still pass — this is what makes unattended runs safe.
 7. **Report back** per the task's Report-back section: what you changed, files touched, test
    results, every blocked piece, and anything you couldn't resolve.
+8. **Flag debug-log candidates.** If something broke in a non-obvious way and you fixed it
+   (more than one attempt, or the first explanation was wrong), add a `Debug-log candidates`
+   line to your report: symptom as you'd search for it, cause, fix. Check
+   `docs/debug-log.md` for the symptom before debugging. Do not write the log yourself; the
+   planning thread decides what goes in it.
+
+{{ENGINE_SECTION}}
 
 ## You do NOT
 

@@ -50,6 +50,12 @@ session logs, settled/superseded decisions, deferred ideas) is progressively dis
 session, invoke the **`living-plan`** skill — it detects what has cooled and relocates it,
 propose-then-confirm.
 
+**Before debugging, grep `docs/debug-log.md` for the symptom** — it holds past fixes indexed by
+what you saw, not by date. When a fix was non-obvious, add an entry there (the implementer
+flags candidates in its report; the planning thread writes them). When a procedure has been
+done by hand twice, write it up in `docs/runbooks/` and list it under the planning doc's
+`## Runbooks`. Both are standing reference and never archive.
+
 That skill both **fills** these docs and **maintains** them: `grill` generates decisions and
 questions, while `rebalance` and `evict-tasks` relocate what has gone cold. Items ripen along
 one ladder — parking lot → open question → decision → task queue — and only a grill moves one

@@ -3,6 +3,12 @@
 The trigger answers *when* to rebalance. This answers *what* to move. Each content
 category has a different lifecycle, so each gets a different rule.
 
+## Contents
+
+- By category
+- The maturity curve — per-run now, automated later
+- Output of a rebalance pass: a manifest, then confirm
+
 ## By category
 
 ### Session-log entries — recency (mechanical, safest)
@@ -10,6 +16,26 @@ Keep the last **N sessions** inline (default N=3). Archive older entries to
 `docs/sessions/` (one file per session, or grouped by range, e.g. `sessions-01-10.md`).
 Leave a one-line pointer in PLAN.md's session-log header: `Sessions 1–17 archived → docs/sessions/`.
 No judgment required. This is usually where most of the bloat is — do it first.
+
+### Fixes → debug log; repeated procedures → runbooks (extracted, not moved)
+Two things hide inside session logs and become unfindable once those logs archive by date:
+**how something got fixed** and **how something gets done**. Read the entries being archived
+for both, and propose them in the manifest:
+
+- A fix is worth a debug-log entry when the cause was non-obvious, it took more than one try,
+  or it is likely to recur. Heading = the symptom as you would search for it (the error text),
+  not the session's title. **Copy** it into `docs/debug-log.md`; the session archive keeps the
+  original, and the two link. An existing entry for the same symptom gets its `count`
+  bumped instead of a duplicate — and at 3, propose fixing the cause (runbook, conductor
+  rule, agent definition) instead of logging it a fourth time.
+- A procedure is worth a runbook when it was done by hand in **two or more** sessions.
+  Write it from `templates/RUNBOOK.template.md` into `docs/runbooks/<slug>.md` and add one
+  line under the planning doc's `## Runbooks`.
+
+Neither is cooled material. Runbooks and the debug log are **standing reference**: they never
+archive, they get edited in place. Both apply to non-code projects the same way — a client
+delivery procedure is a runbook, a publishing script that keeps failing on one input is a
+debug-log entry.
 
 ### Open questions & parking-lot — born as pointers (no classification)
 These don't cool; they're *deferred by nature*. From the moment they're created, PLAN.md
@@ -49,8 +75,8 @@ ask "is the work it describes built yet?" and mark accordingly.
 
 ## The maturity curve — per-run now, automated later
 
-Do NOT design the automation up front. **Mine it from your own runs** (same move as
-skill-hardener: learn the rules from real history). The bridge is the **ledger**
+Do NOT design the automation up front. **Mine it from your own runs**: learn the rules from
+real history. The bridge is the **ledger**
 (`references/ledger.md`).
 
 - **Early (runs 1–N):** fully manual. For each decision you read it and make the hot/cold
@@ -74,6 +100,8 @@ REBALANCE MANIFEST — PLAN.md (27.6k → ~9k words est.)
   D7  Pipeline framework → docs/decisions/D07.md            (cooled: nothing references)
   D14 (old budget calc)  → docs/decisions/D14.md            (cooled: superseded by D19)
   D23 engine/content split → KEEP (🔒 foundational)
+  session 9 fix (rate-limit 429 on bulk fetch) → docs/debug-log.md  (EXTRACT: copy, link both ways)
+  sessions 4,8,12 release steps → docs/runbooks/release.md  (EXTRACT: done by hand 3×)
   PROMOTE RULE? superseded → auto-cool  (seen 4 runs)
 ```
 

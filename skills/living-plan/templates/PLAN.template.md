@@ -29,6 +29,12 @@
 
 > Deferred ideas. Each is a one-line hook + a link to `docs/parking-lot/`.
 
+## Runbooks
+
+> Standing procedures: one line each, title + link to `docs/runbooks/`. Written the second
+> time something is done by hand. Never archived. Fixes go in `docs/debug-log.md` instead,
+> indexed by symptom.
+
 ## Session log
 
 > Most recent sessions inline; older sessions archived → see `docs/sessions/`.
@@ -41,4 +47,6 @@
 - Questions detail → [docs/questions/](docs/questions/)
 - Parking-lot detail → [docs/parking-lot/](docs/parking-lot/)
 - Session archive → [docs/sessions/](docs/sessions/)
+- Runbooks → [docs/runbooks/](docs/runbooks/)
+- Debug log (by symptom) → [docs/debug-log.md](docs/debug-log.md)
 - Rebalance log → [docs/rebalance-log.md](docs/rebalance-log.md)

@@ -13,10 +13,18 @@ pointers. Propose-then-confirm; never lossy.
    `## Config` (threshold, recency_keep_sessions) and `## Rules`.
 
 2. **Ensure the docs tree exists** (create only what's missing):
-   `docs/{decisions,questions,parking-lot,sessions}/`.
+   `docs/{decisions,questions,parking-lot,sessions,runbooks}/` and `docs/debug-log.md` (from
+   `templates/DEBUG-LOG.template.md`).
 
 3. **Scan and classify**, by category:
    - Session log → keep last `recency_keep_sessions` (default 3) inline; rest archive.
+     **Before archiving**, read the entries being archived for two things that a date-ordered
+     archive buries (see `references/cooled-heuristic.md`):
+     - *Fixes* — something broke, the cause was non-obvious, and it got fixed → propose a
+       **debug-log entry** (copied, the session entry stays intact; the two link).
+     - *Repeated procedures* — the same multi-step thing done by hand in two or more sessions →
+       propose a **runbook** in `docs/runbooks/`.
+     These are proposals in the manifest, never automatic.
    - Decisions → apply the cooled test (reference + foundational flag), plus any promoted
      `## Rules`. Foundational (`🔒`) always kept.
    - Open questions / parking-lot → if any are still carrying full discussion inline
@@ -42,7 +50,8 @@ pointers. Propose-then-confirm; never lossy.
    planning doc as a single monolith. Grep it for how it describes the planning doc; if it
    doesn't mention the `docs/` layout or this skill, add a short paragraph: PLAN.md is the
    hot layer, cooled material lives in `docs/{decisions,questions,parking-lot,sessions}/`
-   behind one-line pointers, and `living-plan` is what relocates it. Propose the wording
+   behind one-line pointers, standing procedures live in `docs/runbooks/`, fixes are indexed
+   by symptom in `docs/debug-log.md`, and `living-plan` is what relocates it. Propose the wording
    first. **Watch for symlinks** — `CLAUDE.md` is often a symlink to `AGENTS.md` (or vice
    versa); resolve it and edit the real target, never write through the link. Generalize:
    any doc the rebalance reshapes whose *structure is described elsewhere* (a README, a

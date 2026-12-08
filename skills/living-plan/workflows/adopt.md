@@ -14,8 +14,16 @@ From Step 1 detection, list present vs. missing:
 - conductor blurb ......... does `<conductor>` already describe the planning/implementer
   workflow + mention `living-plan`? (grep for it, and for the old name `plan-rebalance`)
 - agent catalog ........... which catalog agents exist in `.claude/agents/` (or the tool's
-  agent dir)? Catalog today: `{implementer}`. Missing = backfill candidates.
-- docs/ tree ............. do the four subfolders + `docs/rebalance-log.md` exist?
+  agent dir)? Catalog today: `{implementer}`, plus the **optional** `reviewer`. A missing
+  implementer is a backfill candidate; a missing reviewer is **not a gap** — never propose it
+  unprompted. Add it only when the user asks ("add a reviewer", "add a second opinion"), using
+  scaffold Q4 and its Step 2 bullet.
+- docs/ tree ............. do the subfolders (`decisions`, `questions`, `parking-lot`,
+  `sessions`, `runbooks`) + `docs/debug-log.md` + `docs/rebalance-log.md` exist? Projects
+  scaffolded before 2026-11-19 will be missing `runbooks/` and `debug-log.md` — that is the
+  expected gap, not drift.
+- implementer engine ..... which engine does the existing implementer use? (`grep -l 'pi -p'`
+  → pi, `grep -l 'opencode run'` → opencode, neither → claude.) Report it; it is not a gap.
 - task mirror ............ does `<conductor>` name an **External task mirror**? (grep for
   it.) Absent is the normal case and not automatically a gap — see below.
 - **empty decision record** ... does the planning doc have a `Decisions` section with nothing
@@ -42,7 +50,22 @@ names substituted:
   missing." Report it and offer to add one; check the existing agents even when the agent dir
   looks complete.
 - Missing **docs/ tree** → create the folders + seed `docs/rebalance-log.md` `## Config`
-  with the discovered names + threshold.
+  with the discovered names + threshold. Missing `docs/debug-log.md` → create it from
+  `templates/DEBUG-LOG.template.md`. Add `## Runbooks` to the planning doc (the section from
+  `PLAN.template.md`) and the runbooks/debug-log lines to its Relocated block — pointers only.
+  If session logs already record recurring fixes, offer (once) to run `rebalance` to extract
+  them; don't do it here.
+- **Switch engine** (only when asked — "make the implementer use pi/opencode") → replace the
+  agent's engine section with the chosen `templates/agents/engines/*.md`, preflight the
+  binary as in scaffold Q3, and update `implementer_engine` in the Config block. Keep any
+  project-specific lines the existing agent has (its "You do NOT" list, its verification
+  commands); swap the delegation section only.
+- **Add a reviewer** (only when asked) → scaffold Q4's questions, then its Step 2 reviewer
+  bullet. If the project already runs an ad hoc review job (a `second-opinion/` folder with a
+  REVIEW.md and run.sh), adopt it rather than replacing it: keep its contract and settled calls,
+  add only the missing agent file, and point `review_dir` at the existing folder. Switching the
+  reviewer's engine works like switching the implementer's: swap the engine section and the
+  run.sh ENGINE block, keep the contract.
 
 - Missing **task mirror** → this one is a **question, not a backfill**. Ask once: "is there
   a copy of this task list outside the repo?" If yes, append the External task mirror

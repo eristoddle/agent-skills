@@ -14,10 +14,12 @@ From Step 1 detection, list present vs. missing:
 - conductor blurb ......... does `<conductor>` already describe the planning/implementer
   workflow + mention `living-plan`? (grep for it, and for the old name `plan-rebalance`)
 - agent catalog ........... which catalog agents exist in `.claude/agents/` (or the tool's
-  agent dir)? Catalog today: `{implementer}`, plus the **optional** `reviewer`. A missing
-  implementer is a backfill candidate; a missing reviewer is **not a gap** — never propose it
-  unprompted. Add it only when the user asks ("add a reviewer", "add a second opinion"), using
-  scaffold Q4 and its Step 2 bullet.
+  agent dir)? Catalog today: `{implementer}`, plus the **optional** `reviewer` and the
+  **optional** epics set (`qa` + `docs` + `docs/runbooks/epic-lifecycle.md`). A missing
+  implementer is a backfill candidate; a missing reviewer or epics set is **not a gap** —
+  never propose either unprompted. Add one only when the user asks ("add a reviewer", "add a
+  second opinion", "add epics", "add QA/docs agents"), using scaffold Q4 and its Step 2
+  bullets.
 - docs/ tree ............. do the subfolders (`decisions`, `questions`, `parking-lot`,
   `sessions`, `runbooks`) + `docs/debug-log.md` + `docs/rebalance-log.md` exist? Projects
   scaffolded before 2026-11-19 will be missing `runbooks/` and `debug-log.md` — that is the
@@ -66,6 +68,14 @@ names substituted:
   add only the missing agent file, and point `review_dir` at the existing folder. Switching the
   reviewer's engine works like switching the implementer's: swap the engine section and the
   run.sh ENGINE block, keep the contract.
+
+- **Add epics** (only when asked) → scaffold Q4's epics questions, then its Step 2 epics
+  bullet. On an existing project: keep the current task doc and convert its active task into
+  the first epic (write exit criteria with the user; the existing pieces and their status boxes
+  stay as they are), and list later known work as Upcoming epic outlines. Patch the existing
+  implementer with the addons rather than regenerating it, keeping its project-specific lines.
+  If the project already has QA or docs agents of its own, adopt them: keep their contracts,
+  add only what's missing, and point the runbook at their names.
 
 - Missing **task mirror** → this one is a **question, not a backfill**. Ask once: "is there
   a copy of this task list outside the repo?" If yes, append the External task mirror

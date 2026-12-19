@@ -1,6 +1,6 @@
 ---
 name: living-plan
-description: Manage the lifecycle of a project's planning docs (PLAN.md + TASKS.md + an implementer agent, plus an optional reviewer / second-opinion agent that can run on another harness). Detects project state and routes to one of five actions — GRILL the user round-by-round to generate the decision record itself (a design-tree interview; the only action that creates material instead of reshaping it), SCAFFOLD a fresh project with the planning/implementation workflow, ADOPT/backfill the missing pieces in a project that already uses it, REBALANCE a bloated planning doc by relocating cooled material (old session logs, settled decisions, futures, reference) into linked docs/ files and leaving one-line pointers (progressive disclosure, same pattern as a MEMORY.md index), or EVICT completed task queues out of a task doc that has become an append-only log. Formerly named **plan-rebalance** — that older name still refers to this skill and should route here. Trigger on "living plan", "living-plan", "plan-rebalance", "rebalance", "rebalance the plan", "scaffold the planning workflow", "set up the PLAN/TASK workflow", "clean up TASKS.md", "the task file is huge", "grill me", "add a reviewer", "add a second opinion", "stress-test this", "poke holes in this", "what am I missing", or when a PLAN.md or TASKS.md has grown heavy to read every session.
+description: Manage the lifecycle of a project's planning docs (PLAN.md + TASKS.md + an implementer agent, plus an optional reviewer / second-opinion agent that can run on another harness, and optional epics with qa + docs agents run from an epic-lifecycle runbook). Detects project state and routes to one of five actions — GRILL the user round-by-round to generate the decision record itself (a design-tree interview; the only action that creates material instead of reshaping it), SCAFFOLD a fresh project with the planning/implementation workflow, ADOPT/backfill the missing pieces in a project that already uses it, REBALANCE a bloated planning doc by relocating cooled material (old session logs, settled decisions, futures, reference) into linked docs/ files and leaving one-line pointers (progressive disclosure, same pattern as a MEMORY.md index), or EVICT completed task queues out of a task doc that has become an append-only log. Formerly named **plan-rebalance** — that older name still refers to this skill and should route here. Trigger on "living plan", "living-plan", "plan-rebalance", "rebalance", "rebalance the plan", "scaffold the planning workflow", "set up the PLAN/TASK workflow", "clean up TASKS.md", "the task file is huge", "grill me", "add a reviewer", "add a second opinion", "stress-test this", "poke holes in this", "what am I missing", or when a PLAN.md or TASKS.md has grown heavy to read every session.
 ---
 
 # living-plan
@@ -80,6 +80,8 @@ ls docs/decisions docs/sessions docs/questions docs/parking-lot docs/runbooks do
 grep -l 'pi -p\|opencode run' .claude/agents/*.md 2>/dev/null
 # optional reviewer present? (and its review folder)
 ls .claude/agents/reviewer.md */REVIEW.md 2>/dev/null
+# optional epics set present? (qa/docs agents, QA contract, epic runbook)
+ls .claude/agents/qa.md .claude/agents/docs.md docs/qa/QA.md docs/runbooks/epic-lifecycle.md 2>/dev/null
 # size proxy (NOT live context % — the agent can't read that reliably; the doc's
 # word count is the thing you can measure and control). Measure BOTH docs.
 wc -w PLAN.md TASKS.md 2>/dev/null
@@ -156,6 +158,13 @@ and follow it. The two triggers that bring you here:
   writes a findings-only report the planning thread triages. Engine `claude` reviews in the
   same harness; `opencode` / `pi` hand the review to another harness and model (a second
   opinion). Opt-in at scaffold Q4 or by asking adopt; never proposed as a gap.
+- **Optional epics** group the task doc's pieces into batches with exit criteria and add two
+  agents: `qa` (tests against the exit criteria, findings only, contract `docs/qa/QA.md`) and
+  `docs` (user-facing docs once QA passes). The cycle (plan → build → review → qa → fix →
+  docs → close, and the commit mode) is a **runbook**, `docs/runbooks/epic-lifecycle.md`, not
+  skill logic: a project grows its own process by adding a decision and a runbook section,
+  without the skill changing. Opt-in at scaffold Q4 or by asking adopt; never proposed as a
+  gap. The default setup is unchanged without it.
 - **Threads ripen along a ladder**: parking lot → open question → decision → task queue.
   Only `grill` moves an item up it, and only propose-then-confirm. Thread files
   (`templates/QUESTION.template.md`) are **append-only** — each round adds a dated section

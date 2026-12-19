@@ -35,6 +35,15 @@ when a run is truly unattended and the file-sets are disjoint; otherwise it just
 planning thread with all the verification work at once, which defeats the pacing it exists to
 give you.
 
+**Epics, QA and docs.** Pieces in `{{TASK_DOC}}` are grouped into **epics**, each with exit
+criteria. When an epic's pieces are built and reviewed, the planning thread launches the
+**`{{QA_AGENT}}`** agent (tests against the exit criteria, contract `{{QA_DIR}}/QA.md`), routes
+its findings back to `{{AGENT}}` as fix pieces (at most {{MAX_FIX_ROUNDS}} rounds, then the user
+decides), then launches the **`{{DOCS_AGENT}}`** agent. The planning thread is the only message
+bus between agents. Default is to stop after each epic; "chain" runs ready epics back to back.
+Full procedure: `docs/runbooks/epic-lifecycle.md`, which is also where any new process step
+for this project goes.
+
 **External task mirror — `{{MIRROR}}`.** A second copy of this project's task list lives
 outside the repo, so items can be captured away from the machine and read back here.
 **Reconcile it before starting a queue and again after finishing one** — otherwise it drifts

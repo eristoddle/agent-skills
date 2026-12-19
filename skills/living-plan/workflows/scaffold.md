@@ -54,7 +54,8 @@ Ask only what you can't infer from the repo:
    provider config — those files hold API keys, and reading them prints the key into the
    transcript.
 4. **Any other agents** from the catalog now, or just the implementer? (Catalog today:
-   `implementer`, plus the optional `reviewer`. Extensible — see adopt.md.) **The reviewer
+   `implementer`, plus the optional `reviewer` and the optional **epics** set, `qa` + `docs`.
+   Extensible — see adopt.md.) **The reviewer
    is opt-in: offer it in one line, default no.** It re-checks finished work against a
    written contract and writes a findings-only report; the planning thread triages it. If
    yes, ask its **engine**:
@@ -68,6 +69,23 @@ Ask only what you can't infer from the repo:
    Preflight the binary as in Q3, and ask for the model/agent name rather than reading a
    provider config. Also ask the review folder (default `review/`; `second-opinion/` reads
    better when the engine is another harness).
+
+   **Epics are also opt-in: offer them in the same line, default no.** The epics option adds a
+   `qa` agent (writes and runs tests against each epic's exit criteria, findings only) and a
+   `docs` agent (user-facing docs after QA passes), groups the task doc's pieces into epics,
+   and writes the whole cycle as a runbook (`docs/runbooks/epic-lifecycle.md`: plan → build →
+   review → qa → fix → docs → close). It suits a project big enough to ship in batches; a side
+   project that plans and builds in small loops doesn't need it. If yes, ask only:
+   - **Test commands**: unit (default = the `{{TEST_CMD}}` already inferred) and end-to-end, if
+     any. Where each kind of test lives. What QA may never automate (real logins, hardware,
+     pairing): those become the manual-only list.
+   - **What `docs` owns**: user guide, API reference, README, in-app help files. Ask, don't
+     guess; "README only" is a fine answer.
+   - **Commit mode**: `none` (default: the user commits, as everywhere else in this skill) or
+     `per-piece` (the implementer commits each finished piece, the planning thread pushes after
+     reviewing each stage).
+   - Agent names and models default to `qa` / `docs` on the implementer's model; max fix rounds
+     defaults to 2.
 5. **Is there an external task mirror?** — a second copy of the task list kept outside the
    repo (a note in a notes app, a shared doc, a tracker export) that gets edited when the
    user is away from the machine. Ask for a path or identifier, and accept "no." Ask it
@@ -102,7 +120,9 @@ return a real model name, never `{{MODEL}}` and never nothing.
   heavy"). If no conductor exists, create one with just this blurb.
   **The External task mirror paragraph is conditional:** include it, with `{{MIRROR}}`
   replaced by the answer to interview Q5, only if a mirror was named. If not, delete that
-  paragraph outright rather than leaving an unfilled placeholder or an empty promise.
+  paragraph outright rather than leaving an unfilled placeholder or an empty promise. The
+  **Epics, QA and docs** paragraph is conditional the same way: keep it only if epics were
+  chosen (Q4).
 - `.claude/agents/<agent>.md` (or the tool's agent dir) ← `templates/agents/implementer.template.md`.
   `{{ENGINE_SECTION}}` is replaced by the chosen engine: **`claude` → delete the placeholder
   line**; `pi` → the full contents of `templates/agents/engines/pi.md`; `opencode` →
@@ -120,6 +140,30 @@ return a real model name, never `{{MODEL}}` and never nothing.
   skeleton, not a finished contract:** fill what you can from the conductor (its rules become
   HARD/FLEX lines, each with its source) and tell the user the Checks and Settled calls sections
   still need them. Record `reviewer_engine` and `review_dir` in the Config block.
+- **Only if epics were chosen (Q4):**
+  - `.claude/agents/<qa>.md` ← `templates/agents/qa.template.md`; `.claude/agents/<docs>.md` ←
+    `templates/agents/docs.template.md` (`{{DOCS_TARGETS}}` = one bullet per thing it owns,
+    `{{DOCS_TARGETS_SHORT}}` = the same as a comma list; `{{E2E_CMD_SUFFIX}}` = "` and
+    `<e2e command>" when there is one, empty otherwise). Same `{{MODEL}}` rule and `{{`-grep
+    as the implementer: every new file must end with zero `{{` left.
+  - `docs/qa/QA.md` ← `templates/QA.template.md`. Like REVIEW.md it is a **skeleton**: fill
+    test locations, commands and the manual-only list from the answers, turn conductor rules
+    into HARD lines with sources, and tell the user the HARD and harness rules will grow as
+    epics run. `{{QA_DIR}}` defaults to `docs/qa`.
+  - `docs/runbooks/epic-lifecycle.md` ← `templates/runbooks/epic-lifecycle.template.md`. Keep
+    the one Commits section matching `commit_mode`; `{{CLOSE_COMMIT_LINE}}` is
+    " Commit any remaining planning-doc changes and push." for `per-piece`, " Nothing is
+    committed: the user commits." for `none`. If the reviewer was also chosen, turn its
+    commented role line into a real one. This is the one runbook written at scaffold time: it
+    is a process the user chose, not a procedure discovered by hand.
+  - Task doc: add the Epics note from `templates/EPIC.template.md` to the header and use its
+    ACTIVE EPIC block (with the Upcoming epics list) instead of NEXT ACTIVE TASK.
+  - Implementer: insert `templates/agents/addons/implementer-epics.md` at the top of "How you
+    work"; for `per-piece`, also `addons/implementer-commits.md` as its comment says.
+  - Conductor blurb: keep the **Epics, QA and docs** paragraph. Planning doc: one line under
+    `## Runbooks` for the epic lifecycle.
+  - Record `epics: on`, `qa_agent`, `docs_agent`, `qa_dir`, `commit_mode`, `max_fix_rounds` in
+    the Config block.
 - `docs/{decisions,questions,parking-lot,sessions,runbooks}/` empty dirs, plus
   `docs/debug-log.md` ← `templates/DEBUG-LOG.template.md`, plus an empty
   `docs/rebalance-log.md` seeded with the `## Config` block (recording the chosen names,

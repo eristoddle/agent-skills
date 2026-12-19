@@ -64,11 +64,46 @@ epic started.
 - Never force-push or rewrite pushed history. A review that finds a problem gets a new fix
   commit, not an amended one.
 
-## Between epics
+## Stacking epics
 
-**Default: stop after each epic** and wait for the user. If they say "chain" (for this run
-or until told otherwise), start the next epic automatically when it is fully specified, and
-stop at the first one that needs a decision, a grill, or a manual check from them.
+The point of epics is that several can be queued and run one after another without the user
+in the loop. `{{TASK_DOC}}` keeps an **Epic queue** table at the top: each epic's state
+(outline → ready → active → waiting on the user → closed) and what it depends on. Only
+**ready** epics (every piece fully specified, exit criteria written) can be stacked; an
+outline needs a grill first.
+
+**Running the stack.** When the user says "run the stack" (or "chain"), the planning thread
+takes the ready epics in queue order and, for each one, runs the whole lifecycle above with
+fresh subagents: `{{AGENT}}` for build and fix pieces, `{{QA_AGENT}}` for each round,
+`{{DOCS_AGENT}}` at the end. One agent at a time, one epic at a time: never two epics in
+flight, never agents in parallel (pacing over throughput). Commits follow the commit mode
+above as each stage is reviewed.
+
+**What doesn't stop the stack:**
+- Manual checks only the user can do. The epic goes to **waiting on the user** with the checks
+  listed, and the stack moves on.
+- An escalation (a finding still failing after {{MAX_FIX_ROUNDS}} fix rounds, or a blocked
+  piece that needs a design call). That epic also goes to **waiting on the user**; the stack
+  continues with the next ready epic that doesn't depend on it.
+
+**What does stop it:** no ready epic left whose dependencies are closed or only waiting on
+manual checks; every remaining epic depends on an escalated one; or the user says stop. A
+dependency that is only waiting on manual checks counts as satisfied (its code is built,
+reviewed and QA-passed); one waiting on an escalation does not.
+
+**Bookkeeping, so a stack survives a dead session:** before starting each epic and after
+closing it, update its Epic queue row and Stage line (and commit, if the commit mode commits).
+A new session resumes with "resume the stack": read the queue, find the first epic not closed
+or waiting, read its Stage and ▶ Run state, and continue from that stage.
+
+**Reporting.** One line per epic as it reaches closed or waiting (the user may be following
+from a phone), and one summary at the end: what closed, what's waiting on the user and why,
+what needs a grill next.
+
+## Between epics (no stack running)
+
+**Default: stop after each epic** and wait for the user. "Chain" or "run the stack" switches
+to the stacking rules above for that run.
 
 ## Context discipline
 

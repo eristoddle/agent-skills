@@ -161,7 +161,8 @@ and follow it. The two triggers that bring you here:
 - **Optional epics** group the task doc's pieces into batches with exit criteria and add two
   agents: `qa` (tests against the exit criteria, findings only, contract `docs/qa/QA.md`) and
   `docs` (user-facing docs once QA passes). The cycle (plan → build → review → qa → fix →
-  docs → close, and the commit mode) is a **runbook**, `docs/runbooks/epic-lifecycle.md`, not
+  docs → close, the commit mode, and **stacking**: queue several ready epics in an Epic queue
+  table and run them unattended one after another) is a **runbook**, `docs/runbooks/epic-lifecycle.md`, not
   skill logic: a project grows its own process by adding a decision and a runbook section,
   without the skill changing. Opt-in at scaffold Q4 or by asking adopt; never proposed as a
   gap. The default setup is unchanged without it.

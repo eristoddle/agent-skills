@@ -40,7 +40,9 @@ criteria. When an epic's pieces are built and reviewed, the planning thread laun
 **`{{QA_AGENT}}`** agent (tests against the exit criteria, contract `{{QA_DIR}}/QA.md`), routes
 its findings back to `{{AGENT}}` as fix pieces (at most {{MAX_FIX_ROUNDS}} rounds, then the user
 decides), then launches the **`{{DOCS_AGENT}}`** agent. The planning thread is the only message
-bus between agents. Default is to stop after each epic; "chain" runs ready epics back to back.
+bus between agents. Ready epics can be **stacked** in the Epic queue at the top of
+`{{TASK_DOC}}`; "run the stack" runs them one after another, each with fresh agents, moving
+past epics that only wait on the user. Without that, the default is to stop after each epic.
 Full procedure: `docs/runbooks/epic-lifecycle.md`, which is also where any new process step
 for this project goes.
 

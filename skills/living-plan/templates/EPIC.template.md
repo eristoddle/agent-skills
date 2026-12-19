@@ -1,6 +1,6 @@
 <!-- EPICS option (living-plan). Two parts:
      (1) the note below goes into the task doc's header, after the existing contract note;
-     (2) the ACTIVE EPIC block replaces the template's "NEXT ACTIVE TASK" block. The section
+     (2) the Epic queue table and the ACTIVE EPIC block replace the template's "NEXT ACTIVE TASK" block. The section
      shape inside it (Goal … Report back) is unchanged; an epic adds Stage, Exit criteria and
      an Upcoming epics list. -->
 
@@ -11,6 +11,21 @@
 > `{{AGENT}}` works only the active epic's open pieces; `{{QA_AGENT}}` and `{{DOCS_AGENT}}` run
 > at the epic's end. Default is to stop after each epic; the user can say "chain". Upcoming
 > epics are outlines until a grill makes their pieces concrete.
+
+---
+
+# 📚 Epic queue (the stack; the planning thread keeps this current)
+
+| Epic | State | Depends on |
+|---|---|---|
+| E<n> <title> | active | — |
+| E<n+1> <title> | outline (needs grill) | E<n> |
+
+States: **outline** (not yet specified) → **ready** (fully specified, can be stacked) →
+**active** → **waiting on the user** (only manual checks or an escalation left) → **closed**
+(moved to ✅ Done). Several **ready** epics can sit below the active one, each as a full block
+like it (heading `# 📦 READY EPIC — …`, with a `**State:** ready · **Depends on:** …` line).
+How a stack runs: docs/runbooks/epic-lifecycle.md, "Stacking epics".
 
 ---
 
@@ -43,6 +58,6 @@
 
 ---
 
-# 🗺 Upcoming epics (outlines; a grill turns each into pieces before it goes active)
+# 🗺 Upcoming epics (outlines; a grill turns each into pieces before it goes ready)
 
 - **E<n+1> — <title>** (<decision pointers>). Needs: <what must be decided first>.
